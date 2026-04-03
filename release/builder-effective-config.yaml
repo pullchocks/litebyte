@@ -1,0 +1,49 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.litebyte.app
+productName: Litebyte
+icon: litebyte.ico
+afterPack: ./scripts/afterPack-win-icon.cjs
+files:
+  - filter:
+      - litebyte.ico
+      - litebyte.png
+      - electron/host-signal-port.cjs
+      - electron/**/*.cjs
+      - client/dist/**/*
+      - package.json
+extraResources:
+  - from: server
+    to: server
+    filter:
+      - '**/*'
+      - '!**/.git/**'
+  - from: litebyte.ico
+    to: app-icon.ico
+win:
+  icon: litebyte.ico
+  signAndEditExecutable: false
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Litebyte
+  runAfterFinish: true
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.social-networking
+linux:
+  target:
+    - AppImage
+publish:
+  provider: github
+  owner: pullchocks
+  repo: litebyte
+electronVersion: 33.4.11
